@@ -337,18 +337,24 @@ struct ContentView: View {
 
     // MARK: - 底部
 
+    private var appVersion: String {
+        (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? "1.0.0"
+    }
+
     private var footer: some View {
         HStack {
-            Text("设置自动保存 · 菜单栏图标可随时打开")
+            Text("v\(appVersion) · 设置自动保存 · 菜单栏图标可随时打开")
                 .font(.system(size: 10.5))
                 .foregroundStyle(.secondary)
-            Spacer()
+                .lineLimit(1)
+            Spacer(minLength: 6)
             Button("退出程序") {
                 NSApp.terminate(nil)
             }
             .buttonStyle(.plain)
             .font(.system(size: 11, weight: .medium))
             .foregroundStyle(.secondary)
+            .fixedSize()
         }
     }
 }
